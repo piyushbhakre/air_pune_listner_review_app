@@ -35,12 +35,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ```
 src/
-├── app/                      ← ROUTING ONLY — thin pages that mount a View
+├── app/                      ← ROUTING ONLY — thin pages & route handlers
 │   ├── layout.tsx
 │   ├── page.tsx              ← redirects "/" → "/login"
 │   ├── login/page.tsx        ← <LoginView />
 │   ├── signup/page.tsx       ← <SignupView />
-│   └── dashboard/page.tsx    ← <DashboardView />
+│   ├── dashboard/page.tsx    ← <DashboardView />
+│   └── api/radio-stream/route.ts ← Thin same-origin HLS stream proxy route
+│
+├── lib/                      ← Server/shared utilities
+│   └── radioStreamProxy.ts   ← Proxies & rewrites .m3u8/.ts streams to avoid CORS
 │
 ├── components/               ← GENERIC reusable components used across features
 │   ├── app-bar/              ← Top App Bar (Model / Controller / View)
@@ -48,6 +52,9 @@ src/
 │   ├── profile-button/       ← Right-side profile icon button
 │   ├── side-menu/            ← Slide-out profile & navigation side drawer
 │   └── star-rating/          ← Reusable 5-star interactive rating component
+│
+├── constants/                ← App-wide constants
+│   └── channelLinkConstant.ts ← HLS (.m3u8) live radio stream URLs (Pune Primary & VBS)
 │
 ├── data/                     ← Mock metadata JSON files
 │   └── programs.json         ← Station & scheduled program metadata (Primary & VBS)
@@ -64,6 +71,7 @@ src/
     └── dashboard/            ← DashboardModel / DashboardController / DashboardView
         └── components/       ← Components used ONLY inside dashboard
             ├── station-banner/       ← Active station header card
+            ├── live-radio-card/      ← HLS live radio stream player card (Play/Pause & volume)
             ├── remark-box/           ← Listener remark textarea with counter
             └── program-review-card/  ← Single live program & anchor review card
 ```

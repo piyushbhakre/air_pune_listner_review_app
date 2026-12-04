@@ -1,6 +1,10 @@
 import type { StationBannerProps } from "./StationBannerModel";
 
-export default function StationBannerView({ station, isSubmitted }: StationBannerProps) {
+export default function StationBannerView({
+  station,
+  isSubmitted,
+  isAiring = true,
+}: StationBannerProps) {
   return (
     <section
       className="w-full rounded-2xl border border-blue-100 p-4 shadow-sm sm:p-5"
@@ -8,9 +12,17 @@ export default function StationBannerView({ station, isSubmitted }: StationBanne
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-600">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />
-            On Air
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
+              isAiring ? "bg-red-50 text-red-600" : "bg-slate-100 text-slate-600"
+            }`}
+          >
+            <span
+              className={`h-2 w-2 rounded-full ${
+                isAiring ? "animate-pulse bg-red-500" : "bg-slate-400"
+              }`}
+            />
+            {isAiring ? "On Air" : "Not Airing"}
           </span>
           <span className="inline-flex items-center rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
             {station.frequency}

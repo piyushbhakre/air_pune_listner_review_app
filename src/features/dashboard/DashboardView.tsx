@@ -1,6 +1,7 @@
 "use client";
 
 import AppBarView from "@/components/app-bar/AppBarView";
+import LiveRadioCardView from "@/features/dashboard/components/live-radio-card/LiveRadioCardView";
 import StationBannerView from "@/features/dashboard/components/station-banner/StationBannerView";
 import ProgramReviewCardView from "@/features/dashboard/components/program-review-card/ProgramReviewCardView";
 import { useDashboard } from "./DashboardController";
@@ -10,7 +11,11 @@ export default function DashboardView() {
     activeChannel,
     setActiveChannel,
     currentStation,
+    currentChannelName,
+    currentStreamUrl,
+    isCurrentChannelAiring,
     currentReview,
+    handleAiringChange,
     handleRatingChange,
     handleDescriptionChange,
     handleSubmitReview,
@@ -27,6 +32,16 @@ export default function DashboardView() {
         <StationBannerView
           station={currentStation}
           isSubmitted={currentReview.submitted}
+          isAiring={isCurrentChannelAiring}
+        />
+
+        <LiveRadioCardView
+          key={activeChannel}
+          channelName={currentChannelName}
+          stationTitle={currentStation.name}
+          frequency={currentStation.frequency}
+          streamUrl={currentStreamUrl}
+          onAiringChange={handleAiringChange}
         />
 
         <ProgramReviewCardView

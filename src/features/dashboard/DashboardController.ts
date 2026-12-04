@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import type { StationChannelId } from "@/components/channel-switcher/ChannelSwitcherModel";
+import {
+  CHANNEL_DISPLAY_NAMES,
+  CHANNEL_STREAM_LINKS,
+} from "@/constants/channelLinkConstant";
 import rawProgramsData from "@/data/programs.json";
 import type {
   ProgramReviewEntry,
@@ -37,12 +41,27 @@ export function validateReviewRatings(review: ProgramReviewEntry): ReviewValidat
 
 export function useDashboard() {
   const [activeChannel, setActiveChannel] = useState<StationChannelId>("pune-primary");
+  const [airingByChannel, setAiringByChannel] = useState<
+    Partial<Record<StationChannelId, boolean>>
+  >({});
   const [reviewsByChannel, setReviewsByChannel] = useState<
     Partial<Record<StationChannelId, ProgramReviewEntry>>
   >({});
 
   const currentStation = PROGRAMS_DATA.stations[activeChannel];
+  const currentChannelName = CHANNEL_DISPLAY_NAMES[activeChannel];
+  const currentStreamUrl = CHANNEL_STREAM_LINKS[activeChannel];
+  const isCurrentChannelAiring = airingByChannel[activeChannel] ?? true;
   const currentReview = reviewsByChannel[activeChannel] ?? EMPTY_PROGRAM_REVIEW;
+
+  const handleSelectChannel = (channel: StationChannelId) => {
+    setActiveChannel(channel);
+    setAiringByChannel((prev) => ({ ...prev, [channel]: true }));
+  };
+
+  const handleAiringChange = (isAiring: boolean) => {
+    setAiringByChannel((prev) => ({ ...prev, [activeChannel]: isAiring }));
+  };
 
   const handleRatingChange = (key: RatingCategoryKey, rating: number) => {
     setReviewsByChannel((prev) => {
@@ -102,9 +121,13 @@ export function useDashboard() {
 
   return {
     activeChannel,
-    setActiveChannel,
+    setActiveChannel: handleSelectChannel,
     currentStation,
+    currentChannelName,
+    currentStreamUrl,
+    isCurrentChannelAiring,
     currentReview,
+    handleAiringChange,
     handleRatingChange,
     handleDescriptionChange,
     handleSubmitReview,
