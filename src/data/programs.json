@@ -5,28 +5,14 @@
       "name": "Akashvani Pune Primary",
       "tagline": "Regional & National Broadcast Channel",
       "frequency": "AW 792 kHz",
-      "description": "Rate the currently airing Pune Primary program, announcer, and overall radio broadcast.",
-      "program": {
-        "id": "pp-the-next-wave",
-        "name": "The Next Wave",
-        "anchor": "Aarav Kulkarni",
-        "time": "05:00 PM – 06:00 PM",
-        "category": "Youth & Innovation Special"
-      }
+      "description": "Listen live and rate the currently airing program and announcer."
     },
     "pune-vbs": {
       "id": "pune-vbs",
       "name": "Akashvani Pune VBS",
       "tagline": "Vividh Bharati Service — Pune",
       "frequency": "FM 101.0 MHz",
-      "description": "Rate the currently airing Pune VBS program, announcer, and overall radio broadcast.",
-      "program": {
-        "id": "vbs-the-next-wave",
-        "name": "The Next Wave",
-        "anchor": "Ananya Deshmukh",
-        "time": "05:00 PM – 06:00 PM",
-        "category": "Vividh Bharati Special"
-      }
+      "description": "Listen live and rate the currently airing program and announcer."
     }
   }
 }

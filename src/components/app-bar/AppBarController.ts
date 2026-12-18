@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type {
   StationChannelId,
   StationChannelOption,
 } from "@/components/channel-switcher/ChannelSwitcherModel";
+import { ensureSessionLoaded, useSessionUser } from "@/lib/auth/sessionStore";
 import type { AppBarProps } from "./AppBarModel";
 
 export const STATION_CHANNELS: StationChannelOption[] = [
@@ -15,6 +16,13 @@ export const STATION_CHANNELS: StationChannelOption[] = [
 export function useAppBar({ activeChannel, onChannelChange }: AppBarProps) {
   const [internalChannel, setInternalChannel] = useState<StationChannelId>("pune-primary");
   const [isSideMenuOpen, setIsSideMenuOpen] = useState(false);
+  const sessionUser = useSessionUser();
+
+  useEffect(() => {
+    if (!sessionUser) {
+      void ensureSessionLoaded();
+    }
+  }, [sessionUser]);
 
   const selectedChannel = activeChannel ?? internalChannel;
 
@@ -30,6 +38,7 @@ export function useAppBar({ activeChannel, onChannelChange }: AppBarProps) {
     channels: STATION_CHANNELS,
     selectedChannel,
     isSideMenuOpen,
+    sessionUser,
     handleSelectChannel,
     openSideMenu,
     closeSideMenu,

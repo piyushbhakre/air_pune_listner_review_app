@@ -10,9 +10,10 @@ export default function StarRatingView({
   onChange,
   maxStars = 5,
   error,
+  disabled = false,
 }: StarRatingProps) {
   const { stars, hoveredStar, handleMouseEnter, handleMouseLeave } = useStarRating(maxStars);
-  const displayRating = hoveredStar || value;
+  const displayRating = disabled ? value : hoveredStar || value;
   const ratingLabel = getRatingLabel(displayRating);
 
   return (
@@ -23,7 +24,7 @@ export default function StarRatingView({
           : value > 0
             ? "border-amber-200/80 bg-amber-50/25"
             : "border-slate-200/80 bg-slate-50/60"
-      }`}
+      } ${disabled ? "opacity-85" : ""}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
@@ -41,7 +42,7 @@ export default function StarRatingView({
         className="flex items-center gap-1"
         role="radiogroup"
         aria-label={label}
-        onMouseLeave={handleMouseLeave}
+        onMouseLeave={disabled ? undefined : handleMouseLeave}
       >
         {stars.map((star) => {
           const filled = star <= displayRating;
@@ -50,11 +51,14 @@ export default function StarRatingView({
               key={star}
               type="button"
               role="radio"
+              disabled={disabled}
               aria-checked={value === star}
               aria-label={`${label}: ${star} out of ${maxStars} stars`}
-              onMouseEnter={() => handleMouseEnter(star)}
-              onClick={() => onChange(star)}
-              className="flex h-11 w-11 items-center justify-center rounded-xl transition-transform hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-amber-400/60"
+              onMouseEnter={disabled ? undefined : () => handleMouseEnter(star)}
+              onClick={() => {
+                if (!disabled) onChange(star);
+              }}
+              className="flex h-11 w-11 items-center justify-center rounded-xl transition-transform hover:scale-110 active:scale-95 focus:outline-none focus:ring-2 focus:ring-amber-400/60 disabled:cursor-not-allowed disabled:hover:scale-100"
             >
               <svg
                 viewBox="0 0 24 24"

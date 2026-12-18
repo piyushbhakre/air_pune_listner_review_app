@@ -1,12 +1,10 @@
 import type { StationChannelId } from "@/components/channel-switcher/ChannelSwitcherModel";
+import type {
+  LiveCuesheetData,
+  LiveCuesheetProgram,
+} from "@/lib/services/cuesheetApi";
 
-export interface ProgramItem {
-  id: string;
-  name: string;
-  anchor: string;
-  time: string;
-  category: string;
-}
+export type { LiveCuesheetData, LiveCuesheetProgram };
 
 export interface StationMetadata {
   id: StationChannelId;
@@ -14,22 +12,31 @@ export interface StationMetadata {
   tagline: string;
   frequency: string;
   description: string;
-  program: ProgramItem;
 }
 
 export interface ProgramsDataFile {
   stations: Record<StationChannelId, StationMetadata>;
 }
 
-export type RatingCategoryKey = "programRating" | "announcerRating" | "overallRating";
+export type RatingCategoryKey =
+  | "programRating"
+  | "announcerRating"
+  | "announcerVoiceRating"
+  | "announcerVocalRating";
 
 export type ReviewValidationErrors = Partial<Record<RatingCategoryKey, string>>;
 
 export interface ProgramReviewEntry {
   programRating: number;
   announcerRating: number;
-  overallRating: number;
-  overallDescription: string;
+  announcerVoiceRating: number;
+  announcerVocalRating: number;
+  comment: string;
+  submitting: boolean;
   submitted: boolean;
+  alreadyReviewed: boolean;
+  apiError: string;
+  successMessage: string;
+  reviewTimestamp?: string;
   errors: ReviewValidationErrors;
 }

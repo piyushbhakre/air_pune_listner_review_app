@@ -6,4 +6,5 @@ export interface RemarkBoxProps {
   placeholder?: string;
   maxLength?: number;
   rows?: number;
+  disabled?: boolean;
 }

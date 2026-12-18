@@ -12,6 +12,7 @@ export default function AppBarView(props: AppBarProps) {
     channels,
     selectedChannel,
     isSideMenuOpen,
+    sessionUser,
     handleSelectChannel,
     openSideMenu,
     closeSideMenu,
@@ -21,7 +22,7 @@ export default function AppBarView(props: AppBarProps) {
     <>
       <header
         className="sticky top-0 z-40 w-full border-b border-slate-200/80 shadow-sm backdrop-blur-md"
-        style={{ backgroundColor: "rgba(255,255,255,0.95)", color: "#0f172a" }}
+        style={{ backgroundColor: "rgba(255,255,255,0.96)", color: "#000000" }}
       >
         {/* Subtle tricolour top strip */}
         <div className="flex h-1 w-full">
@@ -30,9 +31,9 @@ export default function AppBarView(props: AppBarProps) {
           <div className="flex-1" style={{ backgroundColor: "#138808" }} />
         </div>
 
-        <div className="mx-auto grid h-16 max-w-7xl grid-cols-[2.5rem_1fr_2.5rem] items-center gap-2 px-3 sm:grid-cols-[11rem_1fr_11rem] sm:px-6">
-          {/* Left: Akashvani Logo */}
-          <div className="flex items-center gap-2.5">
+        <div className="mx-auto grid h-16 max-w-7xl grid-cols-[2.5rem_1fr_2.5rem] items-center gap-2 px-3 sm:grid-cols-[13rem_1fr_13rem] sm:px-6">
+          {/* Left: Akashvani Logo & Black Branding */}
+          <div className="flex min-w-0 items-center gap-2.5">
             <Image
               src="/images/logo/aakashvani-logo.png"
               alt="Akashvani"
@@ -41,12 +42,14 @@ export default function AppBarView(props: AppBarProps) {
               quality={100}
               className="h-9 w-9 shrink-0 object-contain"
             />
-            <span
-              className="hidden truncate text-sm font-bold tracking-tight sm:inline"
-              style={{ color: "#0b2a6f" }}
-            >
-              Akashvani Pune
-            </span>
+            <div className="hidden min-w-0 leading-tight sm:block" style={{ color: "#000000" }}>
+              <p className="truncate text-xs font-extrabold tracking-tight">
+                Akashvani • आकाशवाणी
+              </p>
+              <p className="truncate text-[11px] font-semibold">
+                All India Radio
+              </p>
+            </div>
           </div>
 
           {/* Center: Pune Primary & Pune VBS buttons */}
@@ -59,7 +62,12 @@ export default function AppBarView(props: AppBarProps) {
           </div>
 
           {/* Right: Profile Icon Button */}
-          <div className="flex items-center justify-end">
+          <div className="flex items-center justify-end gap-2">
+            {sessionUser && (
+              <span className="hidden max-w-32 truncate text-xs font-semibold text-slate-700 md:inline">
+                {sessionUser.name}
+              </span>
+            )}
             <ProfileButtonView isOpen={isSideMenuOpen} onClick={openSideMenu} />
           </div>
         </div>
@@ -68,8 +76,7 @@ export default function AppBarView(props: AppBarProps) {
       <SideMenuView
         isOpen={isSideMenuOpen}
         onClose={closeSideMenu}
-        userName={props.userName}
-        userEmail={props.userEmail}
+        user={sessionUser}
       />
     </>
   );

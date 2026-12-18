@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { logoutSession } from "@/lib/auth/sessionStore";
 import type { SideMenuNavItem } from "./SideMenuModel";
 
 export const DEFAULT_SIDE_MENU_ITEMS: SideMenuNavItem[] = [
-  { id: "dashboard", label: "Dashboard", href: "/dashboard" },
+  { id: "dashboard", label: "Live Broadcast & Review", href: "/dashboard" },
 ];
 
 export function useSideMenu(isOpen: boolean, onClose: () => void) {
   const router = useRouter();
   const pathname = usePathname();
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -34,14 +36,16 @@ export function useSideMenu(isOpen: boolean, onClose: () => void) {
     router.push(href);
   };
 
-  const handleLogout = () => {
-    onClose();
-    router.push("/login");
+  const handleLogout = async () => {
+    if (isLoggingOut) return;
+    setIsLoggingOut(true);
+    await logoutSession();
   };
 
   return {
     pathname,
     menuItems: DEFAULT_SIDE_MENU_ITEMS,
+    isLoggingOut,
     handleNavigate,
     handleLogout,
   };

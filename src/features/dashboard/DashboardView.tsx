@@ -4,6 +4,7 @@ import AppBarView from "@/components/app-bar/AppBarView";
 import LiveRadioCardView from "@/features/dashboard/components/live-radio-card/LiveRadioCardView";
 import StationBannerView from "@/features/dashboard/components/station-banner/StationBannerView";
 import ProgramReviewCardView from "@/features/dashboard/components/program-review-card/ProgramReviewCardView";
+import UpcomingProgramsCardView from "@/features/dashboard/components/upcoming-programs-card/UpcomingProgramsCardView";
 import { useDashboard } from "./DashboardController";
 
 export default function DashboardView() {
@@ -14,10 +15,19 @@ export default function DashboardView() {
     currentChannelName,
     currentStreamUrl,
     isCurrentChannelAiring,
+    cuesheet,
+    isLoadingCuesheet,
+    isRefreshingSchedule,
+    cuesheetError,
+    currentProgram,
+    nextPrograms,
+    formattedCurrentTimeSlot,
     currentReview,
+    formatTimeRange,
+    handleRefreshSchedule,
     handleAiringChange,
     handleRatingChange,
-    handleDescriptionChange,
+    handleCommentChange,
     handleSubmitReview,
   } = useDashboard();
 
@@ -33,6 +43,10 @@ export default function DashboardView() {
           station={currentStation}
           isSubmitted={currentReview.submitted}
           isAiring={isCurrentChannelAiring}
+          broadcastDate={cuesheet?.broadcastDate}
+          isScheduleLive={Boolean(cuesheet?.live)}
+          isRefreshingSchedule={isRefreshingSchedule}
+          onRefreshSchedule={handleRefreshSchedule}
         />
 
         <LiveRadioCardView
@@ -46,11 +60,22 @@ export default function DashboardView() {
 
         <ProgramReviewCardView
           stationName={currentStation.name}
-          program={currentStation.program}
+          cuesheetLive={Boolean(cuesheet?.live)}
+          isLoadingCuesheet={isLoadingCuesheet}
+          cuesheetError={cuesheetError}
+          program={currentProgram}
+          formattedTimeSlot={formattedCurrentTimeSlot}
           review={currentReview}
           onRatingChange={handleRatingChange}
-          onDescriptionChange={handleDescriptionChange}
+          onCommentChange={handleCommentChange}
           onSubmit={handleSubmitReview}
+          onRetryCuesheet={handleRefreshSchedule}
+        />
+
+        <UpcomingProgramsCardView
+          nextPrograms={nextPrograms}
+          nextRefreshAt={cuesheet?.nextRefreshAt}
+          formatTimeRange={formatTimeRange}
         />
       </main>
     </div>

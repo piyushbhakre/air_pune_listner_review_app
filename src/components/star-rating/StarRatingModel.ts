@@ -5,4 +5,5 @@ export interface StarRatingProps {
   onChange: (rating: number) => void;
   maxStars?: number;
   error?: string;
+  disabled?: boolean;
 }

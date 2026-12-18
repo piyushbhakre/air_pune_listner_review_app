@@ -8,12 +8,20 @@ import AuthButtonView from "../components/auth-button/AuthButtonView";
 import { useSignup } from "./SignupController";
 
 export default function SignupView() {
-  const { form, errors, loading, successMessage, setField, handleSubmit } = useSignup();
+  const {
+    form,
+    errors,
+    apiError,
+    loading,
+    successMessage,
+    setField,
+    handleSubmit,
+  } = useSignup();
 
   return (
     <AuthCardView
       title="Create account"
-      subtitle="Sign up to get started"
+      subtitle="Register as an AIR listener"
       footer={
         <>
           Already have an account?{" "}
@@ -28,6 +36,7 @@ export default function SignupView() {
           id="signup-name"
           label="Name"
           autoComplete="name"
+          maxLength={100}
           placeholder="Your full name"
           value={form.name}
           onChange={setField("name")}
@@ -38,6 +47,7 @@ export default function SignupView() {
           label="Email"
           type="email"
           autoComplete="email"
+          maxLength={255}
           placeholder="you@example.com"
           value={form.email}
           onChange={setField("email")}
@@ -45,7 +55,7 @@ export default function SignupView() {
         />
         <AuthTextFieldView
           id="signup-number"
-          label="Number"
+          label="Mobile Number"
           type="tel"
           inputMode="numeric"
           maxLength={10}
@@ -73,7 +83,22 @@ export default function SignupView() {
           onChange={setField("confirmPassword")}
           error={errors.confirmPassword}
         />
-        {successMessage && <p className="text-sm text-green-600">{successMessage}</p>}
+
+        {apiError && (
+          <p
+            role="alert"
+            className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700"
+          >
+            {apiError}
+          </p>
+        )}
+
+        {successMessage && (
+          <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700">
+            {successMessage}
+          </p>
+        )}
+
         <AuthButtonView label="Sign up" loading={loading} />
       </form>
     </AuthCardView>

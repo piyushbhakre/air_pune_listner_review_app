@@ -8,12 +8,20 @@ import AuthButtonView from "../components/auth-button/AuthButtonView";
 import { useLogin } from "./LoginController";
 
 export default function LoginView() {
-  const { credentials, errors, loading, successMessage, setField, handleSubmit } = useLogin();
+  const {
+    credentials,
+    errors,
+    apiError,
+    loading,
+    successMessage,
+    setField,
+    handleSubmit,
+  } = useLogin();
 
   return (
     <AuthCardView
       title="Welcome back"
-      subtitle="Log in to continue"
+      subtitle="Log in to rate live Akashvani programs"
       footer={
         <>
           Don&apos;t have an account?{" "}
@@ -42,7 +50,22 @@ export default function LoginView() {
           onChange={setField("password")}
           error={errors.password}
         />
-        {successMessage && <p className="text-sm text-green-600">{successMessage}</p>}
+
+        {apiError && (
+          <p
+            role="alert"
+            className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700"
+          >
+            {apiError}
+          </p>
+        )}
+
+        {successMessage && (
+          <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700">
+            {successMessage}
+          </p>
+        )}
+
         <AuthButtonView label="Log in" loading={loading} />
       </form>
     </AuthCardView>
