@@ -1,7 +1,7 @@
 import type { StationChannelId } from "@/components/channel-switcher/ChannelSwitcherModel";
 
 export const PUNE_PRIMARY_STREAM_URL =
-  "https://radio.wavespb.com/live/39d650ca0476a1fe/39d650ca0476a1fe.m3u8";
+  "https://d3hrxqn1tritdh.cloudfront.net/39d650ca0476a1fe/39d650ca0476a1fe.m3u8";
 
 export const PUNE_VBS_STREAM_URL =
   "https://radio.wavespb.com/live/7b3a089ab67dcf3c/7b3a089ab67dcf3c.m3u8";
